@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIA — Event Management &amp; Immersive Experience Platform</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff2a85'/%3E%3Cstop offset='50%25' stop-color='%237000ff'/%3E%3Cstop offset='100%25' stop-color='%2300f5d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307070d'/%3E%3Cpath d='M32 10 L50 50 L39 50 L32 33 L25 50 L14 50 Z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='22' r='4' fill='%2300f5d4'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="quantum-ring"></div>
+            <div class="quantum-ring ring-two"></div>
+            <div class="quantum-core">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <h2 class="loader-brand">AETHERIA</h2>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+    </div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-atom"></i></span>
+                <span class="logo-text">AETHER<span class="accent-text">IA</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link active">Bosh sahifa</a>
+                <a href="#events" class="nav-link">Tadbirlar</a>
+                <a href="#studio" class="nav-link">3D Sahna</a>
+                <a href="#speakers" class="nav-link">Spikerlar</a>
+                <a href="#gallery" class="nav-link">Galereya</a>
+                <a href="#tickets" class="nav-link">Chiptalar</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-cycle-btn" id="themeCycleBtn" title="Neon rangni o'zgartirish">
+                    <i class="fa-solid fa-palette"></i>
+                    <span>Neon Mode</span>
+                </button>
+                <button class="btn-glow open-modal-btn" data-modal="createEventModal">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tadbir Yaratish</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="aurora-blob blob-1"></div>
+            <div class="aurora-blob blob-2"></div>
+            <div class="aurora-blob blob-3"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-content reveal-up">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>2026 NEXT-GEN EVENT ECOSYSTEM</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Oddiy Tadbirlarni <br>
+                        <span class="gradient-text" id="dynamicWord">Unutilmas Shouga</span> <br>
+                        Aylantiring
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        AETHERIA — sun'iy intellekt, interaktiv chipta tizimi, jonli 3D sahna boshqaruvi va mega-konferensiyalarni birlashtiruvchi yuqori texnologiyali tadbirlar platformasi.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#events" class="btn-primary magnetic-btn">
+                            <span>Tadbirlarni Ko'rish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button class="btn-glass magnetic-btn open-modal-btn" data-modal="trailerModal">
+                            <span class="play-circle"><i class="fa-solid fa-play"></i></span>
+                            <span>Jonli Demo Shou</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="480">0</h3>
+                            <span>+ Global Tadbirlar</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="125">0</h3>
+                            <span>K+ Faol Mehmonlar</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="99">0</h3>
+                            <span>% Mamnuniyat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal-scale">
+                    <div class="tilt-card main-hero-card" data-tilt>
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85" alt="Global Tech Summit Stage">
+                        <div class="card-overlay-glow"></div>
+                        <div class="floating-badge top-left">
+                            <i class="fa-solid fa-fire"></i>
+                            <div>
+                                <strong>LIVE ARENA</strong>
+                                <span>14,200 tomoshabin</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge bottom-right">
+                            <i class="fa-solid fa-ticket"></i>
+                            <div>
+                                <strong>VIP PASS</strong>
+                                <span>94% sotildi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mini-floating-card card-a">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80" alt="Neon Festival">
+                        <div class="mini-info">
+                            <span class="tag-neon">FESTIVAL</span>
+                            <h4>Cyber Neon Night</h4>
+                        </div>
+                    </div>
+
+                    <div class="mini-floating-card card-b">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=500&q=80" alt="AI Conference">
+                        <div class="mini-info">
+                            <span class="tag-cyan">SUMMIT</span>
+                            <h4>Future AI Expo</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="countdown-banner container reveal-up">
+                <div class="countdown-label">
+                    <i class="fa-solid fa-stopwatch-20"></i>
+                    <div>
+                        <span class="small-label">ENG YAQIN MEGA TADBIR</span>
+                        <h4>Tashkent Quantum Tech &amp; Music Arena 2026</h4>
+                    </div>
+                </div>
+                <div class="countdown-timer" id="countdownTimer">
+                    <div class="time-box">
+                        <span id="days">14</span>
+                        <small>Kun</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span id="hours">08</span>
+                        <small>Soat</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span id="minutes">45</span>
+                        <small>Daqiqa</small>
+                    </div>
+                    <div class="time-sep">:</div>
+                    <div class="time-box">
+                        <span id="seconds">30</span>
+                        <small>Soniya</small>
+                    </div>
+                </div>
+                <button class="btn-primary open-modal-btn" data-modal="ticketModal" data-event="Tashkent Quantum Tech & Music Arena 2026" data-price="$149">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Joy Band Qilish</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="marquee-strip">
+            <div class="marquee-track">
+                <span><i class="fa-solid fa-star"></i> HOLOGRAM STAGE</span>
+                <span><i class="fa-solid fa-microchip"></i> AI NETWORKING</span>
+                <span><i class="fa-solid fa-music"></i> ULTRA SOUND SYSTEM</span>
+                <span><i class="fa-solid fa-vr-cardboard"></i> VR BACKSTAGE PASS</span>
+                <span><i class="fa-solid fa-qrcode"></i> SMART NFT TICKETS</span>
+                <span><i class="fa-solid fa-globe"></i> 40+ DAVLATDAN SPIKERLAR</span>
+                <span><i class="fa-solid fa-star"></i> HOLOGRAM STAGE</span>
+                <span><i class="fa-solid fa-microchip"></i> AI NETWORKING</span>
+                <span><i class="fa-solid fa-music"></i> ULTRA SOUND SYSTEM</span>
+                <span><i class="fa-solid fa-vr-cardboard"></i> VR BACKSTAGE PASS</span>
+                <span><i class="fa-solid fa-qrcode"></i> SMART NFT TICKETS</span>
+                <span><i class="fa-solid fa-globe"></i> 40+ DAVLATDAN SPIKERLAR</span>
+            </div>
+        </section>
+
+        <section id="events" class="events-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> EKSKLYUZIV KATALOG</span>
+                    <h2 class="section-title">Saralangan <span class="gradient-text">Mega Tadbirlar</span></h2>
+                    <p class="section-desc">Kategoriyani tanlang, jonli qidiruvdan foydalaning va bir tugma orqali o'z o'rningizni band qiling.</p>
+                </div>
+
+                <div class="filter-toolbar reveal-up">
+                    <div class="filter-buttons" id="filterButtons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fa-solid fa-border-all"></i> Barchasi
+                        </button>
+                        <button class="filter-btn" data-filter="tech">
+                            <i class="fa-solid fa-robot"></i> Texnologiya &amp; AI
+                        </button>
+                        <button class="filter-btn" data-filter="music">
+                            <i class="fa-solid fa-headphones"></i> Musiqa &amp; Festival
+                        </button>
+                        <button class="filter-btn" data-filter="business">
+                            <i class="fa-solid fa-chart-line"></i> Biznes Forum
+                        </button>
+                        <button class="filter-btn" data-filter="art">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Digital Art
+                        </button>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="eventSearchInput" placeholder="Tadbir nomi yoki shaharni qidiring...">
+                    </div>
+                </div>
+
+                <div class="events-grid" id="eventsGrid">
+                    <article class="event-card tilt-card reveal-up" data-category="tech" data-title="AI & Robotics World Congress" data-city="Toshkent">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80" alt="AI Robotics Congress">
+                            <span class="event-badge badge-pink">TECH &amp; AI</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>18</strong>
+                                <span>DEK</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Humo Arena, Toshkent</span>
+                                <span><i class="fa-solid fa-users"></i> 4,500 joy</span>
+                            </div>
+                            <h3>AI &amp; Robotics World Congress</h3>
+                            <p>Neyrotarmoqlar, avtonom robotlar va kelajak texnologiyalari bo'yicha xalqaro ko'rgazma.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$120</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="AI & Robotics World Congress" data-price="$120">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card tilt-card reveal-up" data-category="music" data-title="Solaris Electronic Laser Fest" data-city="Samarqand">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" alt="Solaris Music Fest">
+                            <span class="event-badge badge-cyan">MUSIQA</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>24</strong>
+                                <span>DEK</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Silk Road Arena, Samarqand</span>
+                                <span><i class="fa-solid fa-users"></i> 12,000 joy</span>
+                            </div>
+                            <h3>Solaris Electronic Laser Fest</h3>
+                            <p>360 gradusli lazer shou, dunyo DJ-lari va ochiq osmon ostidagi ulkan akustika kechasi.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$85</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="Solaris Electronic Laser Fest" data-price="$85">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card tilt-card reveal-up" data-category="business" data-title="Global Unicorn Founders Summit" data-city="Toshkent">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80" alt="Founders Summit">
+                            <span class="event-badge badge-purple">BIZNES</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>05</strong>
+                                <span>YAN</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Tashkent City Congress Hall</span>
+                                <span><i class="fa-solid fa-users"></i> 1,800 joy</span>
+                            </div>
+                            <h3>Global Unicorn Founders Summit</h3>
+                            <p>Venture investorlar, startap asoschilari va yirik korporatsiyalar rahbarlari uchrashuvi.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$250</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="Global Unicorn Founders Summit" data-price="$250">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card tilt-card reveal-up" data-category="art" data-title="Cyberpunk Hologram Art Biennale" data-city="Buxoro">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Hologram Art">
+                            <span class="event-badge badge-amber">DIGITAL ART</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>12</strong>
+                                <span>YAN</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Art Space Dome, Buxoro</span>
+                                <span><i class="fa-solid fa-users"></i> 950 joy</span>
+                            </div>
+                            <h3>Cyberpunk Hologram Art Biennale</h3>
+                            <p>Raqamli rassomlar, VR installyatsiyalar va interaktiv nur haykallari festivali.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$65</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="Cyberpunk Hologram Art Biennale" data-price="$65">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card tilt-card reveal-up" data-category="tech" data-title="CyberSec & Quantum Cloud Expo" data-city="Toshkent">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="CyberSec Expo">
+                            <span class="event-badge badge-pink">TECH &amp; AI</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>19</strong>
+                                <span>YAN</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> IT Park Innovation Hub</span>
+                                <span><i class="fa-solid fa-users"></i> 2,200 joy</span>
+                            </div>
+                            <h3>CyberSec &amp; Quantum Cloud Expo</h3>
+                            <p>Kvant shifrlash, kiberxavfsizlik va bulutli arxitektura bo'yicha jonli hackathon.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$95</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="CyberSec & Quantum Cloud Expo" data-price="$95">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-card tilt-card reveal-up" data-category="music" data-title="Symphony Meets Synthwave Live" data-city="Toshkent">
+                        <div class="event-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80" alt="Symphony Synthwave">
+                            <span class="event-badge badge-cyan">MUSIQA</span>
+                            <button class="fav-btn" title="Sevimlilarga qo'shish"><i class="fa-regular fa-heart"></i></button>
+                            <div class="event-date-pill">
+                                <strong>28</strong>
+                                <span>YAN</span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Xalqlar Do'stligi Saroyi</span>
+                                <span><i class="fa-solid fa-users"></i> 3,600 joy</span>
+                            </div>
+                            <h3>Symphony Meets Synthwave Live</h3>
+                            <p>80 kishilik simfonik orkestr va elektron sintezatorlar uyg'unligidagi noyob konsert.</p>
+                            <div class="event-footer">
+                                <div class="price-box">
+                                    <small>Chipta narxi</small>
+                                    <strong>$110</strong>
+                                </div>
+                                <button class="btn-card-action open-modal-btn" data-modal="ticketModal" data-event="Symphony Meets Synthwave Live" data-price="$110">
+                                    <span>Chipta Olish</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="studio" class="studio-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker"><i class="fa-solid fa-sliders"></i> INTERAKTIV SIMULYATOR</span>
+                    <h2 class="section-title">Jonli <span class="gradient-text">3D Sahna &amp; Atmosfera</span> Boshqaruvi</h2>
+                    <p class="section-desc">Tadbir muhitini real vaqtda sinab ko'ring: sahna yoritish rejimi, sektorlar va jonli o'rindiq xaritasini boshqaring.</p>
+                </div>
+
+                <div class="studio-wrapper reveal-up">
+                    <div class="stage-preview" id="stagePreview">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85" alt="Concert Stage Preview" id="stageImage">
+                        <div class="stage-laser-overlay" id="stageLaserOverlay"></div>
+                        <div class="stage-hud">
+                            <div class="hud-top">
+                                <span class="hud-pill"><i class="fa-solid fa-circle-dot"></i> REC • 4K HDR STREAM</span>
+                                <span class="hud-pill" id="stageModeLabel">REJIM: CYBER MAGENTA</span>
+                            </div>
+                            <div class="hud-bottom">
+                                <div class="equalizer">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <p id="stageTelemetry">Yorug'lik quvvati: 92% • Akustika: Dolby Atmos 360° • Zal sig'imi: 14,200</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-controls">
+                        <h3><i class="fa-solid fa-wand-sparkles"></i> Sahna Rejimini Almashtiring</h3>
+                        <p>Quyidagi tugmalarni bosib sahna atmosferasini darhol o'zgartiring:</p>
+
+                        <div class="mode-buttons">
+                            <button class="stage-mode-btn active" data-mode="magenta" data-label="REJIM: CYBER MAGENTA" data-img="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <div>
+                                    <strong>Cyber Magenta Show</strong>
+                                    <small>Yuqori energiyali lazer va neon</small>
+                                </div>
+                            </button>
+
+                            <button class="stage-mode-btn" data-mode="cyan" data-label="REJIM: QUANTUM AURORA" data-img="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=85">
+                                <i class="fa-solid fa-wave-square"></i>
+                                <div>
+                                    <strong>Quantum Aurora</strong>
+                                    <small>Texnologik sammit va gologramma</small>
+                                </div>
+                            </button>
+
+                            <button class="stage-mode-btn" data-mode="gold" data-label="REJIM: ROYAL GALA NIGHT" data-img="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85">
+                                <i class="fa-solid fa-crown"></i>
+                                <div>
+                                    <strong>Royal Gala Night</strong>
+                                    <small>VIP mukofotlash va kechki ziyofat</small>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="seat-mini-selector">
+                            <div class="seat-header">
+                                <span><i class="fa-solid fa-couch"></i> Tezkor VIP O'rindiq Tanlash</span>
+                                <strong id="selectedSeatsCount">0 ta tanlandi</strong>
+                            </div>
+                            <div class="seats-grid" id="seatsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="speakers" class="speakers-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker"><i class="fa-solid fa-microphone-lines"></i> HEADLINERLAR</span>
+                    <h2 class="section-title">Dunyo Darajasidagi <span class="gradient-text">Spikerlar &amp; Artistlar</span></h2>
+                    <p class="section-desc">Sahnaga chiqadigan eng kuchli innovatorlar, musiqachilar va texnologiya yetakchilari.</p>
+                </div>
+
+                <div class="speakers-grid">
+                    <div class="speaker-card reveal-up">
+                        <div class="speaker-img">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Elena Vance">
+                            <div class="speaker-socials">
+                                <a href="#speakers"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#speakers"><i class="fa-brands fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="speaker-info">
+                            <span class="speaker-role">AI Architect • NeuralCore</span>
+                            <h3>Dr. Elena Vance</h3>
+                            <p>Kvant neyrotarmoqlari va generativ 3D olamlar bo'yicha bosh tadqiqotchi.</p>
+                        </div>
+                    </div>
+
+                    <div class="speaker-card reveal-up">
+                        <div class="speaker-img">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80" alt="Marcus Sterling">
+                            <div class="speaker-socials">
+                                <a href="#speakers"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#speakers"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="speaker-info">
+                            <span class="speaker-role">Founder • Hyperion Ventures</span>
+                            <h3>Marcus Sterling</h3>
+                            <p>45 dan ortiq texnologik startaplarga sarmoya kiritgan xalqaro venchur investor.</p>
+                        </div>
+                    </div>
+
+                    <div class="speaker-card reveal-up">
+                        <div class="speaker-img">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" alt="Aria Kovalenko">
+                            <div class="speaker-socials">
+                                <a href="#speakers"><i class="fa-brands fa-spotify"></i></a>
+                                <a href="#speakers"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="speaker-info">
+                            <span class="speaker-role">Headliner DJ &amp; Visual Artist</span>
+                            <h3>Aria Kovalenko</h3>
+                            <p>Audiovizual lazer shoular va elektron simfoniya janrining yorqin yulduzi.</p>
+                        </div>
+                    </div>
+
+                    <div class="speaker-card reveal-up">
+                        <div class="speaker-img">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" alt="Sardor Karimov">
+                            <div class="speaker-socials">
+                                <a href="#speakers"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#speakers"><i class="fa-brands fa-telegram"></i></a>
+                            </div>
+                        </div>
+                        <div class="speaker-info">
+                            <span class="speaker-role">CTO • SilkRoad Cloud</span>
+                            <h3>Sardor Karimov</h3>
+                            <p>Markaziy Osiyodagi eng yirik bulutli infratuzilma va raqamli ekotizim me'mori.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker"><i class="fa-solid fa-camera-retro"></i> VIZUAL ARXIV</span>
+                    <h2 class="section-title">Unutilmas <span class="gradient-text">Lahzalar Galereyasi</span></h2>
+                    <p class="section-desc">Istalgan surat ustiga bosing va uni to'liq ekranli Lightbox rejimida tomosha qiling.</p>
+                </div>
+
+                <div class="bento-gallery">
+                    <div class="gallery-item item-large reveal-up" data-caption="Tashkent Arena • 15,000 tomoshabinlik lazer shou">
+                        <img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1000&q=80" alt="Festival Crowd">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>Tashkent Arena Mainstage</h4>
+                            <span>Lazer va pirotexnika shousi</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item reveal-up" data-caption="VIP Networking Lounge • Kecha uchrashuvlari">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80" alt="VIP Dinner">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>VIP Gala Dinner</h4>
+                            <span>Eksklyuziv mehmonlar zonasi</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item reveal-up" data-caption="Future Tech Keynote • Sahna taqdimoti">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Conference Keynote">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>Keynote Presentation</h4>
+                            <span>Innovatsion taqdimotlar</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-wide reveal-up" data-caption="Neon Tunnel • Kirish yo'lagi installyatsiyasi">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80" alt="Concert Lights">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>Neon Light Tunnel</h4>
+                            <span>Interaktiv kirish zonasi</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item reveal-up" data-caption="Backstage DJ Set • Jonli efir">
+                        <img src="https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?auto=format&fit=crop&w=700&q=80" alt="DJ Booth">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>DJ Console Live</h4>
+                            <span>Tun bo'yi davom etgan set</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item reveal-up" data-caption="Startup Pitch Battle • Final bosqichi">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80" alt="Networking Event">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand"></i>
+                            <h4>Startup Pitch Night</h4>
+                            <span>G'olib jamoalar taqdirlanishi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tickets" class="tickets-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker"><i class="fa-solid fa-crown"></i> CHIPTA PAKETLARI</span>
+                    <h2 class="section-title">O'zingizga Mos <span class="gradient-text">Kirish Darajasini</span> Tanlang</h2>
+                    <div class="billing-toggle">
+                        <span class="active-bill" id="singleLabel">1 Tadbir</span>
+                        <label class="switch">
+                            <input type="checkbox" id="seasonPassToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="seasonLabel">Yillik Pass <em class="save-badge">-25%</em></span>
+                    </div>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card reveal-up">
+                        <div class="plan-icon"><i class="fa-solid fa-ticket"></i></div>
+                        <h3>Standard Pass</h3>
+                        <p class="plan-sub">Asosiy zal va ko'rgazma zonalariga to'liq kirish</p>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount" data-single="79" data-season="249">79</span>
+                            <span class="period">/ kirish</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Barcha asosiy sahna chiqishlari</li>
+                            <li><i class="fa-solid fa-check"></i> Raqamli QR-chipta va xarita</li>
+                            <li><i class="fa-solid fa-check"></i> Expo va texnologiya zonalari</li>
+                            <li class="disabled"><i class="fa-solid fa-xmark"></i> VIP Lounge va Backstage</li>
+                        </ul>
+                        <button class="btn-glass full-width open-modal-btn" data-modal="ticketModal" data-event="Standard Pass" data-price="$79">
+                            <span>Tanlash</span>
+                        </button>
+                    </div>
+
+                    <div class="pricing-card popular reveal-up">
+                        <div class="popular-ribbon">ENG MASHHUR</div>
+                        <div class="plan-icon"><i class="fa-solid fa-gem"></i></div>
+                        <h3>VIP Cyber Pass</h3>
+                        <p class="plan-sub">Old qatorlar, spikerlar bilan uchrashuv va maxsus servis</p>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount" data-single="189" data-season="549">189</span>
+                            <span class="period">/ kirish</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Sahnaga eng yaqin VIP sektor</li>
+                            <li><i class="fa-solid fa-check"></i> Alohida tezkor kirish yo'lagi</li>
+                            <li><i class="fa-solid fa-check"></i> Spikerlar bilan Networking kechasi</li>
+                            <li><i class="fa-solid fa-check"></i> Cheksiz ichimliklar va Lounge</li>
+                        </ul>
+                        <button class="btn-primary full-width open-modal-btn" data-modal="ticketModal" data-event="VIP Cyber Pass" data-price="$189">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>VIP Band Qilish</span>
+                        </button>
+                    </div>
+
+                    <div class="pricing-card reveal-up">
+                        <div class="plan-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Backstage Founder</h3>
+                        <p class="plan-sub">Sahna orti, yopiq kechki ziyofat va shaxsiy menejer</p>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount" data-single="390" data-season="990">390</span>
+                            <span class="period">/ kirish</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Backstage va artistlar zonasi</li>
+                            <li><i class="fa-solid fa-check"></i> Shaxsiy konsyerj va transfer</li>
+                            <li><i class="fa-solid fa-check"></i> Yopiq investorlar kechki ovqati</li>
+                            <li><i class="fa-solid fa-check"></i> Eksklyuziv merch va NFT kolleksiya</li>
+                        </ul>
+                        <button class="btn-glass full-width open-modal-btn" data-modal="ticketModal" data-event="Backstage Founder" data-price="$390">
+                            <span>Tanlash</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-glow-line"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="logo">
+                        <span class="logo-icon"><i class="fa-solid fa-atom"></i></span>
+                        <span class="logo-text">AETHER<span class="accent-text">IA</span></span>
+                    </a>
+                    <p>Kelajak tadbirlari, festivallar va xalqaro sammitlarni yuqori texnologiyalar bilan birlashtiruvchi raqamli platforma.</p>
+                    <div class="social-links">
+                        <a href="#hero" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#hero" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#hero" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#hero" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Platforma</h4>
+                    <ul>
+                        <li><a href="#events">Barcha Tadbirlar</a></li>
+                        <li><a href="#studio">3D Sahna Simulyatori</a></li>
+                        <li><a href="#speakers">Spikerlar &amp; Artistlar</a></li>
+                        <li><a href="#gallery">Foto Galereya</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Tashkilotchilar</h4>
+                    <ul>
+                        <li><a href="#tickets">Chipta Tizimi</a></li>
+                        <li><a href="#studio">Sahna Texnologiyalari</a></li>
+                        <li><a href="#events">Hamkorlik Dasturi</a></li>
+                        <li><a href="#tickets">Korporativ Paketlar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Yopiq Anonslarga Obuna Bo'ling</h4>
+                    <p>Yangi shoular va maxfiy chegirmalardan birinchi bo'lib xabardor bo'ling.</p>
+                    <form id="newsletterForm" class="newsletter-form">
+                        <input type="email" placeholder="Email manzilingiz..." required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                    <div class="contact-mini">
+                        <span><i class="fa-solid fa-location-dot"></i> Toshkent, Amir Temur shoh ko'chasi 108</span>
+                        <span><i class="fa-solid fa-phone"></i> +998 71 200-88-99</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AETHERIA Event Management Platform. Barcha huquqlar himoyalangan.</p>
+                <div class="footer-bottom-links">
+                    <a href="#hero">Maxfiylik siyosati</a>
+                    <a href="#hero">Foydalanish shartlari</a>
+                    <button id="scrollTopBtn" class="scroll-top-btn" title="Yuqoriga qaytish">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="ticketModal">
+        <div class="modal-card">
+            <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag"><i class="fa-solid fa-qrcode"></i> SMART E-TICKET</span>
+                <h3 id="modalEventTitle">Tadbir Uchun Chipta</h3>
+                <p>Ma'lumotlaringizni kiriting va darhol raqamli chiptaga ega bo'ling.</p>
+            </div>
+            <form id="ticketBookingForm" class="modal-form">
+                <div class="form-group">
+                    <label>To'liq ismingiz</label>
+                    <input type="text" id="guestName" placeholder="Masalan: Jasurbek Alimov" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email manzil</label>
+                        <input type="email" id="guestEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Chipta soni</label>
+                        <select id="ticketQty">
+                            <option value="1">1 dona</option>
+                            <option value="2">2 dona</option>
+                            <option value="3">3 dona</option>
+                            <option value="4">4 dona</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="ticket-summary-box">
+                    <span>Tanlangan tarif: <strong id="modalEventPrice">$120</strong></span>
+                    <span>To'lov turi: <strong>Instant QR Pass</strong></span>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Chiptani Tasdiqlash</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="createEventModal">
+        <div class="modal-card">
+            <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> YANGI TADBIR QO'SHISH</span>
+                <h3>O'z Tadbiringizni Platformaga Joylang</h3>
+                <p>Yaratilgan tadbir darhol umumiy katalogda paydo bo'ladi!</p>
+            </div>
+            <form id="createEventForm" class="modal-form">
+                <div class="form-group">
+                    <label>Tadbir nomi</label>
+                    <input type="text" id="newEventTitle" placeholder="Masalan: Tashkent Cyber Hackathon 2026" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategoriya</label>
+                        <select id="newEventCategory">
+                            <option value="tech">Texnologiya &amp; AI</option>
+                            <option value="music">Musiqa &amp; Festival</option>
+                            <option value="business">Biznes Forum</option>
+                            <option value="art">Digital Art</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Shahar</label>
+                        <input type="text" id="newEventCity" placeholder="Toshkent" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Chipta narxi ($)</label>
+                        <input type="number" id="newEventPrice" value="99" min="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sana</label>
+                        <input type="text" id="newEventDate" placeholder="15 FEV" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Tadbirni E'lon Qilish</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="trailerModal">
+        <div class="modal-card modal-wide">
+            <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <span class="modal-tag"><i class="fa-solid fa-film"></i> AETHERIA 2026 SHOWREEL</span>
+                <h3>360° Immersive Sahna Tajribasi</h3>
+            </div>
+            <div class="trailer-showcase">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85" alt="Festival Showreel">
+                <div class="trailer-caption">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>Dolby Atmos + Gologramma Proyeksiya + Real-Time Crowd Sync</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+        <img src="" alt="Preview" id="lightboxImg">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
